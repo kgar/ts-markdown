@@ -22,6 +22,29 @@ describe('given a code entry', () => {
     });
   });
 
+  describe('with backtick on one boundary only', () => {
+    test.each([
+      ['sql`SELECT 1`', '`` sql`SELECT 1` ``'],
+      ['`foo', '`` `foo ``'],
+      [' `', '``  ` ``'],
+      ['` ', '`` `  ``'],
+      ['`', '`` ` ``'],
+      ['``foo', '``` ``foo ```'],
+      ['foo``', '``` foo`` ```'],
+    ])('pads both sides symmetrically for %j', (input, expected) => {
+      expect(tsMarkdown([{ code: input }])).toBe(expected);
+    });
+  });
+
+  describe('without boundary backticks', () => {
+    test.each([
+      [' ', '` `'],
+      ['a`b', '``a`b``'],
+    ])('does not add extra padding for %j', (input, expected) => {
+      expect(tsMarkdown([{ code: input }])).toBe(expected);
+    });
+  });
+
   describe('with looping', () => {
     for (let i = 0; i < 10; i++) {
       describe(`with ${

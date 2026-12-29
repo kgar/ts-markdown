@@ -30,11 +30,11 @@ export const codeRenderer: MarkdownRenderer = (
       return tally;
     }, 0);
 
-    let codeStartPadding = entry.code.startsWith('`') ? ' ' : '';
-    let codeEndPadding = entry.code.endsWith('`') ? ' ' : '';
+    const codePadding =
+      entry.code.startsWith('`') || entry.code.endsWith('`') ? ' ' : '';
 
-    let codeIndicator = ''.padEnd(backtickTally + 1, '`');
-    return `${codeIndicator}${codeStartPadding}${entry.code}${codeEndPadding}${codeIndicator}`;
+    const codeIndicator = ''.padEnd(backtickTally + 1, '`');
+    return `${codeIndicator}${codePadding}${entry.code}${codePadding}${codeIndicator}`;
   }
 
   throw new Error('Entry is not a code entry. Unable to render.');
